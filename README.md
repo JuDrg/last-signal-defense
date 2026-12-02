@@ -1,17 +1,31 @@
 # 라스트 시그널 | Last Signal
 
-커맨드 센터를 중심으로 외계 벌레의 공세를 막는 오리지널 3D 타워 디펜스. Three.js와 Vite로 만든 브라우저 게임입니다. WebGL을 사용할 수 없는 환경에서는 Canvas 기반 3D 투영으로 전환합니다.
+커맨드 센터를 중심으로 외계 벌레의 공세를 막는 오리지널 3D 타워 디펜스. Python과 Panda3D로 만든 Windows 데스크톱 버전과 기존 브라우저 프로토타입이 들어 있습니다.
 
-## 실행
+## Windows 앱
 
-Node.js 22.12 이상에서 다음 명령을 실행하고 터미널에 표시되는 주소를 여세요.
+Windows 10/11 x64에서 실행하는 Python + Panda3D 버전입니다. GitHub Actions의
+**Windows desktop build**에서 성공한 실행을 열고 **LastSignal-Windows-x64**
+아티팩트를 내려받아 압축을 풉니다. 폴더 안의 `LastSignal.exe`를 실행하세요.
+함께 들어 있는 DLL은 실행 파일과 같은 폴더에 둡니다.
 
-```sh
-npm ci
-npm run dev
+Python 3.12 x64가 설치되어 있다면 소스에서 직접 실행하거나 패키징할 수 있습니다.
+PowerShell에서 저장소 루트를 기준으로 실행하세요.
+
+```powershell
+cd desktop
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt setuptools wheel
+.\.venv\Scripts\python.exe main.py
 ```
 
-`npm run build`로 정적 배포용 `dist/`를 생성합니다.
+실행 파일을 직접 빌드하려면 `.\.venv\Scripts\python.exe setup.py build_apps`를
+실행하세요. 결과는 `desktop/build/win_amd64/`에 생성됩니다.
+
+### 브라우저 프로토타입
+
+기존 Three.js 버전은 저장소 루트에서 `npm ci`, `npm run dev`로 실행할 수 있습니다.
+`npm run build`는 정적 배포용 `dist/`를 생성합니다.
 
 ## 플레이
 
@@ -31,5 +45,7 @@ npm run dev
 - 고지에서 저지대를 쏘면 100%, 저지대에서 고지를 쏘면 80% 적중합니다.
 
 ## 구조
+
+`desktop/main.py`는 3D 전장·HUD·입력을, `desktop/rules.py`는 전투와 임무를 담당합니다.
 
 `src/simulation.js`는 임무와 전투 상태, `src/scene.js`는 3D 전장과 타일 선택, `src/main.js`는 HUD와 입력을 담당합니다.
