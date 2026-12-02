@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101619"><title>라스트 시그널 | Last Signal</title></head>
+<body>
+<main id="game">
+  <div id="field"></div>
+  <header class="hud">
+    <div class="brand"><span class="mark">◈</span><div><strong>LAST SIGNAL</strong><small>외곽 방어 지휘망</small></div></div>
+    <div class="stats">
+      <div><span>스테이지</span><b id="stage"></b></div><div><span>날씨</span><b id="weather"></b></div>
+      <div><span>커맨드 센터</span><b id="hp"></b><i class="health"><i id="health"></i></i></div>
+      <div><span>광물</span><b id="minerals" class="mint"></b></div><div><span>일꾼</span><b id="workers"></b></div>
+      <div><span id="day"></span><b id="phase"></b></div>
+    </div>
+    <button id="pause" class="control" aria-label="일시 정지">Ⅱ</button>
+  </header>
+  <section class="mission">
+    <div class="eyebrow"><span></span> <span id="missionType"></span></div>
+    <h1 id="missionName"></h1>
+    <p id="briefing"></p>
+    <div id="progress"></div>
+  </section>
+  <aside class="map"><canvas id="radar" width="135" height="135" aria-label="전술 지도"></canvas><div>전술 지도 <span>▲ N</span></div></aside>
+  <div class="bottom">
+    <div id="hint" role="status"></div>
+    <div class="actions">
+      <button id="gun"><span class="glyph">✛</span><span>연사 포탑 <small>◇ 45</small></span><kbd>1</kbd></button>
+      <button id="pulse"><span class="glyph">✦</span><span>충격 포탑 <small>◇ 85</small></span><kbd>2</kbd></button>
+      <button id="worker"><span class="glyph">⬡</span><span>일꾼 생산 <small>◇ 35</small></span><kbd>3</kbd></button>
+      <button id="rover" hidden><span class="glyph">⟐</span><span>탐사 로버 <small id="roverHp"></small></span><kbd>4</kbd></button>
+      <button id="camera"><span class="glyph">◫</span><span>시점 전환 <small id="cameraMode">사선</small></span><kbd>V</kbd></button>
+      <button id="night" class="primary"><span>밤 시작</span><span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="legend"><span>■ 고지</span><span>■ 수풀</span><span>■ 늪지</span></div>
+  </div>
+  <dialog id="overlay"><div class="eyebrow">LAST SIGNAL</div><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="dialogActions"></div></dialog>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
