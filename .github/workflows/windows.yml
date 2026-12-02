@@ -17,7 +17,17 @@ jobs:
       run:
         working-directory: desktop
     steps:
-      - uses: actions/checkout@v4
+      - name: Download source archive
+        shell: pwsh
+        working-directory: .
+        env:
+          ARCHIVE_URL: ${{ github.api_url }}/repos/${{ github.repository }}/zipball/${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Invoke-WebRequest -Uri $env:ARCHIVE_URL -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -OutFile source.zip
+          Expand-Archive source.zip -DestinationPath source
+          $root = Get-ChildItem source -Directory | Select-Object -First 1
+          Copy-Item (Join-Path $root.FullName 'desktop') -Destination desktop -Recurse
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
